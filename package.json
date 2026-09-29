@@ -1,17 +1,22 @@
 {
   "name": "blue-sky-bot",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Example Bluesky bots for A2Z: posting text, posting images, and replying to mentions",
+  "main": "bot-basic.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "basic": "node bot-basic.js",
+    "img": "node bot-img.js",
+    "reply": "node bot-reply.js"
   },
   "type": "module",
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@atproto/api": "^0.16.11",
-    "dotenv": "^17.2.3"
+    "@atproto/api": "^0.22.0",
+    "@napi-rs/canvas": "^1.0.9"
+  },
+  "engines": {
+    "node": ">=20.12"
   }
 }

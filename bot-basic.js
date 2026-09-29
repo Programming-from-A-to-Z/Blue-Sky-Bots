@@ -1,18 +1,16 @@
-import dotenv from 'dotenv';
-import { AtpAgent } from '@atproto/api';
+import { Agent, CredentialSession } from '@atproto/api';
 
-dotenv.config();
+// Load BLUESKY_USERNAME and BLUESKY_PASSWORD from .env (built into Node 20.12+)
+process.loadEnvFile();
 
-const agent = new AtpAgent({
-  service: 'https://bsky.social',
-});
-
-await agent.login({
+const session = new CredentialSession(new URL('https://bsky.social'));
+await session.login({
   identifier: process.env.BLUESKY_USERNAME,
   password: process.env.BLUESKY_PASSWORD,
 });
+const agent = new Agent(session);
 
-postIt('Hello Blue Sky!');
+await postIt('Hello Blue Sky!');
 
 async function postIt(txt) {
   const record = {
