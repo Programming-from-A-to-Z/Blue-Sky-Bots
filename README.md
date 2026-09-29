@@ -18,7 +18,13 @@ Example [Bluesky](https://bsky.app) bots in Node.js, built with the official [`@
    ```
 
 3. Create an account for your bot on Bluesky, then make an **app password** under **Settings → Privacy and security → App passwords**. Don't use your real account password.
-4. Create a file called `.env` in this folder:
+4. Copy `env-sample` to a new file called `.env`:
+
+   ```sh
+   cp env-sample .env
+   ```
+
+   Then fill in your bot's handle and app password:
 
    ```
    BLUESKY_USERNAME=yourbot.bsky.social
@@ -37,6 +43,7 @@ npm run reply   # listen for mentions and reply
 
 ## Resources
 
-- [Bluesky API docs](https://docs.bsky.app)
+- [AT Protocol docs](https://atproto.com/docs)
+- [Bluesky developer docs](https://bsky.network/docs/protocol-services)
 - [`@atproto/api` on npm](https://www.npmjs.com/package/@atproto/api)
-- [Bluesky rate limits](https://docs.bsky.app/docs/advanced-guides/rate-limits)
+- [Bluesky rate limits](https://bsky.network/docs/rate-limits)
